@@ -12,6 +12,15 @@ if (_qpApi) localStorage.setItem('za_api_base', _qpApi);
 const API_BASE = (localStorage.getItem('za_api_base') || '').replace(/\/+$/, '');
 const apiUrl = (p) => (/^https?:\/\//i.test(p) ? p : API_BASE + p);
 
+// 已知纯静态托管域名：仅这些域名保留「后端地址」输入，同源部署时自动隐藏该行与说明
+const STATIC_HOST = /(^|\.)github\.io$|(^|\.)pages\.dev$|(^|\.)workers\.dev$/i;
+if (!API_BASE && !STATIC_HOST.test(location.hostname)) {
+  const $apiBaseRow = $('#api-base-row');
+  const $hintPages = $('#hint-pages');
+  if ($apiBaseRow) $apiBaseRow.classList.add('hidden');
+  if ($hintPages) $hintPages.classList.add('hidden');
+}
+
 const S = { token: localStorage.getItem('za_token') || '', user: null, meta: null, view: 'list' };
 
 async function api(path, opts = {}) {
@@ -66,7 +75,7 @@ $('#btn-login').onclick = async () => {
     localStorage.setItem('za_token', S.token);
     await boot();
   } catch (e) {
-    const noBackend = !API_BASE && /github\.io$/i.test(location.hostname);
+    const noBackend = !API_BASE && STATIC_HOST.test(location.hostname);
     $('#login-err').textContent = noBackend
       ? '静态站点未配置后端：请在上方填写后端 HTTPS 地址后再登录。'
       : e.message;

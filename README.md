@@ -7,12 +7,13 @@
 这是「B 方案」独立前端仓库：便于单独给前端同学权限、单独配置 Pages 与发布流程。
 本仓库用**原生 Pages**（`main` 分支根目录 `/`，legacy 构建），无需 Actions 工作流；
 `index.html` / `app.js` / `style.css` / `.nojekyll` 与 A 仓库 `web/`、本地 `backend/web/` 内容完全一致。
+同源部署（非静态托管域名）下，登录页「后端地址」输入行与静态站点说明自动隐藏。
 
 ## 部署方式（四处前端，同一份代码）
 
 | 方式 | 前端地址 | 后端地址怎么配 | 发布机制 |
 |---|---|---|---|
-| A 同源部署（推荐院内网） | 后端 StaticFiles 同源托管 `http://<host>:8765/` | **留空**，所有请求走当前域名 | `python -m uvicorn app.main:app --port 8765` |
+| A 同源部署（推荐院内网） | 后端 StaticFiles 同源托管 `http://<host>:8765/` | **无需填写**（该行自动隐藏），所有请求走当前域名 | `python -m uvicorn app.main:app --port 8765` |
 | A 仓库 Pages | `https://whywyt.github.io/foot-care-followup-/` | 登录页「后端地址」输入框，或 `?api=https://...` | `.github/workflows/pages.yml` 用 Actions 发布 `web/` |
 | B 仓库 Pages（本仓库） | `https://whywyt.github.io/zu-an-followup-web/` | 同上 | 原生 Pages，source `main` + `/` |
 | C 独立 Workers（Cloudflare） | `https://zu-an-followup-web.2249471196.workers.dev/` | 同上 | Workers 服务，生产 URL + 预览 `*-zu-an-followup-web.2249471196.workers.dev` |
@@ -21,7 +22,9 @@
 > 而 `docs/` 已被训练文档占用。B 仓库前端就在根目录，直接用原生 Pages 即可。
 
 `API_BASE` 优先级：`?api=` 查询参数 > `localStorage['za_api_base']` > 空（同源）。
-登录页输入框改动后会自动刷新并持久化到 localStorage；清空即回到同源模式。
+仅在已知静态托管域名（`github.io` / `pages.dev` / `workers.dev`）且 `API_BASE` 为空时显示「后端地址」输入；
+其余域名视为同源部署，自动隐藏该行与说明。输入框改动后会自动刷新并持久化到 localStorage；
+清空即回到同源模式。
 `apiUrl()` 对后端返回的绝对 URL 原样使用，相对路径则拼接 `API_BASE`。
 
 ## 后端要求（Pages 方式必读）
@@ -49,7 +52,7 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8765
 ## 相对原同源版做的改动（仅 4 处）
 
 - `index.html`：资源引用由 `/style.css`、`/app.js` 改为 `./style.css`、`./app.js`（适配项目站点子路径）；登录卡片增加「后端地址」输入。
-- `app.js`：新增 `API_BASE` / `apiUrl()`，`api()` 与 `imgBlob()` 的请求经它拼接；未配置后端时给出明确提示。
+- `app.js`：新增 `API_BASE` / `apiUrl()`，`api()` 与 `imgBlob()` 的请求经它拼接；未配置后端时给出明确提示；同源部署时自动隐藏「后端地址」行与静态站点说明。
 - `style.css`：新增 `.api-base-row` 一行样式。
 - `.nojekyll`：跳过 Jekyll 处理（本仓库 Pages source 为根目录，故放在仓库根）。
 
