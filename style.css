@@ -1,0 +1,123 @@
+/* 足安随访 Web 工作台 · 零构建样式，配色沿用路演 PPT：深墨青 + 暖橙 */
+:root{
+  --ink:#0F4C48; --teal:#2E7D74; --teal-l:#E8F2F0; --orange:#E8703A; --orange-d:#B8531F;
+  --bg:#F5F8F7; --card:#FFFFFF; --line:#D7E3E0; --text:#1A2E2C; --muted:#6B837F;
+  --red:#C0392B; --green:#1E7A5A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 "Microsoft YaHei","PingFang SC",Arial,sans-serif}
+.hidden{display:none!important}
+h1,h2,h3{margin:0;font-weight:700}
+a{color:var(--teal)}
+
+/* 登录 */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#0F4C48 0%,#164F56 55%,#1E5C55 100%)}
+.login-card{width:400px;background:#fff;border-radius:14px;padding:34px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.login-card .brand{margin-bottom:26px}
+.login-card label{display:block;font-size:13px;color:var(--muted);margin:14px 0}
+.login-card input{width:100%;margin-top:6px;padding:11px 12px;border:1px solid var(--line);
+  border-radius:7px;font-size:14px;outline:none}
+.login-card input:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-l)}
+.hint{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.7}
+.err{color:var(--red);font-size:13px;min-height:20px;margin:8px 0 0}
+
+/* 品牌与顶栏 */
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--orange);
+  clip-path:polygon(50% 0,100% 28%,100% 72%,50% 100%,0 72%,0 28%);flex:none}
+.brand h1{font-size:20px;color:var(--ink)}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+.brand.small h1{font-size:17px}
+.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;
+  align-items:center;gap:28px;padding:0 26px;position:sticky;top:0;z-index:10}
+.topbar nav{display:flex;gap:4px;flex:1}
+.nav{background:none;border:none;padding:9px 16px;border-radius:7px;cursor:pointer;
+  font-size:14px;color:var(--muted)}
+.nav:hover{background:var(--teal-l)}
+.nav.active{background:var(--ink);color:#fff}
+.who{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+
+/* 按钮与表单 */
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:9px 16px;
+  cursor:pointer;font-size:13px;color:var(--text)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff;width:100%;padding:11px;font-size:15px}
+.btn.primary:hover{background:var(--teal)}
+.btn.ghost{background:transparent}
+.btn.warn{background:var(--orange);border-color:var(--orange);color:#fff}
+.btn:hover{opacity:.9}
+input,select,textarea{font-family:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:6px;outline:none;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--teal)}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+
+/* 布局 */
+.content{max-width:1240px;margin:0 auto;padding:22px 26px 50px}
+.foot{text-align:center;color:var(--muted);font-size:12px;padding:16px;border-top:1px solid var(--line)}
+.alert{margin:16px auto 0;max-width:1240px;padding:10px 16px;border-radius:7px;
+  background:#FFF3E9;border-left:4px solid var(--orange);color:var(--orange-d);font-size:13px}
+.page-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.page-head h2{font-size:21px;color:var(--ink)}
+.page-head .sub{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+.card h3{font-size:15px;color:var(--ink);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;background:var(--teal-l);color:var(--ink);padding:10px 12px;font-weight:600;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:hover td{background:#FAFCFB}
+.link{color:var(--teal);cursor:pointer;text-decoration:underline}
+
+/* 标签 */
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;white-space:nowrap}
+.tag.gray{background:#EEF2F1;color:var(--muted)}
+.tag.orange{background:#FDECE2;color:var(--orange-d)}
+.tag.green{background:#E4F3EC;color:var(--green)}
+.tag.blue{background:var(--teal-l);color:var(--ink)}
+.tag.red{background:#FBE9E7;color:var(--red)}
+
+/* 指标卡 */
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.kpi .n{font-size:26px;font-weight:700;color:var(--ink);line-height:1.2}
+.kpi .l{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* 详情：影像叠加 */
+.imgbox{position:relative;width:100%;background:#111;border-radius:8px;overflow:hidden;line-height:0}
+.imgbox img{width:100%;display:block}
+.imgbox .mask{position:absolute;inset:0;width:100%;height:100%;opacity:.45;mix-blend-mode:screen}
+.imgbox .badge{position:absolute;left:10px;top:10px;background:rgba(15,76,72,.9);color:#fff;
+  font-size:12px;padding:4px 9px;border-radius:5px;line-height:1.5}
+.overlay-tools{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.trace{list-style:none;padding:0;margin:0;font-size:13px}
+.trace li{padding:8px 10px;border-left:3px solid var(--line);margin-bottom:6px;background:#FAFCFB}
+.trace li.hit{border-left-color:var(--orange);background:#FFF6F0}
+.trace .s{color:var(--muted);font-size:12px}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:7px 12px;font-size:13px}
+.kv .k{color:var(--muted)}
+.notice{background:#FFF3E9;border-left:4px solid var(--orange);padding:11px 14px;
+  font-size:12px;color:var(--orange-d);border-radius:5px;line-height:1.7}
+
+/* 趋势图 */
+.chart{width:100%;height:220px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.spin{text-align:center;color:var(--muted);padding:40px}
+
+/* 历史台账导入面板 */
+.opt-row{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:13px;color:var(--muted)}
+.opt-row label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.fileinfo{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6}
+.imp-summary{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.scrollbox{max-height:330px;overflow:auto;border:1px solid var(--line);border-radius:7px;margin-top:12px}
+.scrollbox table{font-size:12px}
+.scrollbox th{position:sticky;top:0;z-index:1}
+.scrollbox code{font-size:11px;color:var(--ink);background:var(--teal-l);padding:2px 5px;border-radius:4px}
+
+/* GitHub Pages 静态托管：后端地址设置行 */
+.login-card label.api-base-row{border-top:1px dashed var(--line);padding-top:14px;margin-top:18px}
+.login-card label.api-base-row input{font-size:12px}
